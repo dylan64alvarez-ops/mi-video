@@ -1,0 +1,23 @@
+{
+  "name": "mi-video",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "preview"
+  ],
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render MainVideo out/video.mp4",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.502",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remotion": "4.0.502"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "typescript": "5.9.3"
+  }
+}
