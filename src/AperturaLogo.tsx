@@ -1,11 +1,9 @@
 import React from 'react';
 import {
 	AbsoluteFill,
-	Audio,
 	Easing,
 	Img,
 	OffthreadVideo,
-	Sequence,
 	interpolate,
 	staticFile,
 	useCurrentFrame,
@@ -59,11 +57,6 @@ export const AperturaLogo: React.FC = () => {
 					}}
 				/>
 			</AbsoluteFill>
-
-			{/* Locución generada por TTS: "Universidad Corporativa". */}
-			<Sequence from={LOGO_END_FRAME}>
-				<Audio src={staticFile('assets/voz-universidad-corporativa.mp3')} />
-			</Sequence>
 		</AbsoluteFill>
 	);
 };
