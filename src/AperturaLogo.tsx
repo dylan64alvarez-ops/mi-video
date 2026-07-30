@@ -1,38 +1,7 @@
 import React from 'react';
-import {
-	AbsoluteFill,
-	Easing,
-	Img,
-	OffthreadVideo,
-	interpolate,
-	staticFile,
-	useCurrentFrame,
-} from 'remotion';
-
-// El clip dura 10.005s (300 frames @ 30fps); la persona termina de
-// revelar el banner y mira a cámara en el frame 135 (~4.5s).
-const LOGO_START_FRAME = 135;
-const LOGO_ANIMATION_DURATION = 20;
-const LOGO_END_FRAME = LOGO_START_FRAME + LOGO_ANIMATION_DURATION;
-
-const easeInOut = Easing.inOut(Easing.ease);
+import {AbsoluteFill, OffthreadVideo, staticFile} from 'remotion';
 
 export const AperturaLogo: React.FC = () => {
-	const frame = useCurrentFrame();
-
-	const logoOpacity = interpolate(
-		frame,
-		[LOGO_START_FRAME, LOGO_END_FRAME],
-		[0, 1],
-		{easing: easeInOut, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
-	);
-	const logoScale = interpolate(
-		frame,
-		[LOGO_START_FRAME, LOGO_END_FRAME],
-		[0.9, 1],
-		{easing: easeInOut, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
-	);
-
 	return (
 		<AbsoluteFill style={{backgroundColor: 'black'}}>
 			<OffthreadVideo
@@ -43,20 +12,6 @@ export const AperturaLogo: React.FC = () => {
 					objectFit: 'cover',
 				}}
 			/>
-
-			<AbsoluteFill
-				style={{alignItems: 'center', justifyContent: 'center'}}
-			>
-				<Img
-					src={staticFile('assets/logo-universidad-corporativa.png')}
-					style={{
-						width: '40%',
-						height: 'auto',
-						opacity: logoOpacity,
-						transform: `scale(${logoScale})`,
-					}}
-				/>
-			</AbsoluteFill>
 		</AbsoluteFill>
 	);
 };
