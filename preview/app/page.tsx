@@ -14,7 +14,7 @@ export default function Home() {
 				padding: 24,
 			}}
 		>
-			<h1 style={{fontSize: 24, margin: 0}}>IntroBienvenida — Preview</h1>
+			<h1 style={{fontSize: 24, margin: 0}}>AperturaLogo — Preview</h1>
 			<PreviewPlayer />
 		</main>
 	);

@@ -1,15 +1,12 @@
 'use client';
 
 import {Player} from '@remotion/player';
-import {
-	IntroBienvenida,
-	introBienvenidaDefaultProps,
-} from '../../src/IntroBienvenida';
+import {AperturaLogo} from '../../src/AperturaLogo';
 
 const COMPOSITION_WIDTH = 1920;
 const COMPOSITION_HEIGHT = 1080;
 const COMPOSITION_FPS = 30;
-const COMPOSITION_DURATION_IN_FRAMES = 240;
+const COMPOSITION_DURATION_IN_FRAMES = 300;
 
 const PLAYER_WIDTH = 960;
 const PLAYER_HEIGHT =
@@ -18,8 +15,7 @@ const PLAYER_HEIGHT =
 export default function PreviewPlayer() {
 	return (
 		<Player
-			component={IntroBienvenida}
-			inputProps={introBienvenidaDefaultProps}
+			component={AperturaLogo}
 			durationInFrames={COMPOSITION_DURATION_IN_FRAMES}
 			fps={COMPOSITION_FPS}
 			compositionWidth={COMPOSITION_WIDTH}
