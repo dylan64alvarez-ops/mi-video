@@ -2,6 +2,9 @@
   "name": "mi-video",
   "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "preview"
+  ],
   "scripts": {
     "start": "remotion studio",
     "build": "remotion render MainVideo out/video.mp4",
